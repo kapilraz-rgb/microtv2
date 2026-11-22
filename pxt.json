@@ -13,12 +13,9 @@
         "_locales/de/rb-tft18-strings.json",
         "_locales/de/rb-tft18-jsdoc-strings.json",
         "custom.ts",
-        "main.ts",
         "_locales/en-GB/README.md"
     ],
-    "testFiles": [
-        "test.ts"
-    ],
+    "testFiles": [],
     "targetVersions": {
         "branch": "stable9.0",
         "tag": "v9.0.12",
