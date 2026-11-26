@@ -27,7 +27,7 @@
         "microbit"
     ],
     "preferredEditor": "tsprj",
-    "icon": "./icon.png",
+    "icon": "icon.png",
     "yotta": {
         "config": {
             "microbit-dal": {
