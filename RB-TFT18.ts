@@ -1,4 +1,60 @@
 /**
+    * TFT Commands
+    */
+enum TFTCommands {
+    //% block="no operation (NOP)"
+    NOP = 0x00,
+    //% block="software reset (SWRESET)"
+    SWRESET = 0x01,
+    //% block="sleep out (SLPOUT)"
+    SLPOUT = 0x11,
+    //% block="normal display mode (NORON)"
+    NORON = 0x13,
+    //% block="display inversion off (INVOFF)"
+    INVOFF = 0x20,
+    //% block="display off (DISPOFF)"
+    DISPOFF = 0x28,
+    //% block="display on (DISPON)"
+    DISPON = 0x29,
+    //% block="column address set (CASET)"
+    CASET = 0x2A,
+    //% block="row address set (RASET)"
+    RASET = 0x2B,
+    //% block="memory write (RAMWR)"
+    RAMWR = 0x2C,
+    //% block="memory data access control (MADCTL)"
+    MADCTL = 0xC0,
+    //% block="interface pixel format (COLMOD)"
+    COLMOD = 0x3A,
+    //% block="frame rate control 1 (FRMCTR1)"
+    FRMCTR1 = 0xB1,
+    //% block="frame rate control 2 (FRMCTR2)"
+    FRMCTR2 = 0xB2,
+    //% block="frame rate control 3 (FRMCTR3)"
+    FRMCTR3 = 0xB3,
+    //% block="display inversion control (INVCTR)"
+    INVCTR = 0xB4,
+    //% block="power control 1 (PWCTR1)"
+    PWCTR1 = 0xC0,
+    //% block="power control 2 (PWCTR2)"
+    PWCTR2 = 0xC1,
+    //% block="power control 3 (PWCTR3)"
+    PWCTR3 = 0xC2,
+    //% block="power control 4 (PWCTR4)"
+    PWCTR4 = 0xC3,
+    //% block="power control 5 (PWCTR5)"
+    PWCTR5 = 0xC4,
+    //% block="VCOM control 1 (VMCTR1)"
+    VMCTR1 = 0xC5,
+    //% block="positive gamma correction (GMCTRP1)"
+    GMCTRP1 = 0xE0,
+    //% block="negative gamma correction (GMCTRN1)"
+    GMCTRN1 = 0xE1,
+    //% block="delay (DELAY)"
+    DELAY = 0xFFFF
+}
+
+/**
  * Colors
  */
 enum Color {
@@ -59,37 +115,7 @@ enum Color {
      let TFTWIDTH = 130
      let TFTHEIGHT = 162
 
-     /**
-      * TFT Commands
-      */
-      enum TFTCommands {
-          NOP = 0x00,
-          SWRESET = 0x01,
-          SLPOUT = 0x11,
-          NORON = 0x13,
-          INVOFF = 0x20,
-          DISPOFF = 0x28,
-          DISPON = 0x29,
-          CASET = 0x2A,
-          RASET = 0x2B,
-          RAMWR = 0x2C,
-          MADCTL = 0xC0,
-          COLMOD = 0x3A,
-          FRMCTR1 = 0xB1,
-          FRMCTR2 = 0xB2,
-          FRMCTR3 = 0xB3,
-          INVCTR = 0xB4,
-          PWCTR1 = 0xC0,
-          PWCTR2 = 0xC1,
-          PWCTR3 = 0xC2,
-          PWCTR4 = 0xC3,
-          PWCTR5 = 0xC4,
-          VMCTR1 = 0xC5,
-          GMCTRP1 = 0xE0,
-          GMCTRN1 = 0xE1,
-          DELAY = 0xFFFF
-      }
-
+   
       /**
        * Unicode representation
        * The unicode table is split into seven parts because of memory size and array size limitations of the microbit
@@ -119,7 +145,9 @@ enum Color {
      /*
       * Send command to display
       */
-     function send(command: TFTCommands, parameter: Array<number>): void {
+      //% advanced=true
+      //% block="Insert Command %command to %parameter"
+    export function send(command:TFTCommands, parameter: Array<number>): void {
          // set TFT to command-receive mode
          pins.digitalWritePin(DigitalPin.P1, 0)
          // select TFT controller
@@ -141,7 +169,8 @@ enum Color {
      /*
       * Set pixel address window - minimum and maximum pixel bounds
       */
-     function setWindow(x0: number, y0: number, x1: number, y1: number): void {
+
+ function setWindow(x0: number, y0: number, x1: number, y1: number): void {
          send(TFTCommands.CASET, [0x00, x0, 0x00, x1])
          send(TFTCommands.RASET, [0x00, y0, 0x00, y1])
      }
@@ -231,7 +260,10 @@ enum Color {
          setWindow(x, y, x+1, y+1)
          send(TFTCommands.RAMWR, [color >> 8, color])
      }
-
+   //% block="%color"
+     export function col(color: Color): number {
+         return color;
+     }
      /*
      * Draw a straight line from one point to another
      */
@@ -418,4 +450,3 @@ enum Color {
 
 
  }
-    

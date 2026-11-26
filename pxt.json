@@ -12,7 +12,6 @@
         "RB-TFT18.ts",
         "_locales/de/rb-tft18-strings.json",
         "_locales/de/rb-tft18-jsdoc-strings.json",
-        "custom.ts",
         "_locales/en-GB/README.md"
     ],
     "testFiles": [],
@@ -28,6 +27,7 @@
         "microbit"
     ],
     "preferredEditor": "tsprj",
+    "icon": "./icon.png",
     "yotta": {
         "config": {
             "microbit-dal": {

@@ -1,4 +1,4 @@
-# MakeCode Package for the Micro:TV (ST7735 1.8" TFT Display).
+# MakeCode Package for the Micro:TV (ST7735R 1.8" TFT Display).
 
 This library provides a Microsoft Makecode package for the ST7735 module on the Micro:TV.
 
@@ -17,17 +17,6 @@ The TV needs to be connected with eight pins to the Micro:bit:
 | CS            | P16           |
 | LED           | 3V            |
 
-
-The Controller needs to be connected with 6 pins to the Micro:bit:
-
-| Controller    | Micro:bit     |
-|---------------|---------------|
-| A           | P5            |
-| B           | P11           |
-| C           | P0            |
-| D           | P2            |
-| G PEN       | GND           |
-| G PEN       | GND           |
 
 ## Color possibilities
 
@@ -150,13 +139,6 @@ This repository can be added as an **extension** in MakeCode.
 * click on **Extensions** under the gearwheel menu
 * search for **https://github.com/kapilraz-rgb/microtv2** and import
 
-## Edit this project
-
-To edit this repository in MakeCode.
-
-* open [https://makecode.microbit.org/](https://makecode.microbit.org/)
-* click on **Import** then click on **Import URL**
-* paste **https://github.com/kapilraz-rgb/microtv2** and click import
 
 #### Metadata (used for search, rendering)
 
